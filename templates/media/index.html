@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>My Media</h1>
+<a href="/media/add">+ Add New Entry</a>
+<br><br>
+<table border="1" cellpadding="5">
+    <tr>
+        <th>Title</th>
+        <th>Type</th>
+        <th>Genres</th>
+        <th>Status</th>
+        <th>Rating</th>
+        <th>Start Date</th>
+        <th>End Date</th>
+        <th>Tags</th>
+        <th>Notes</th>
+        <th>Actions</th>
+    </tr>
+    {% for m in media %}
+    <tr>
+        <td>{{ m.title }}</td>
+        <td>{{ m.media_type.name }}</td>
+        <td>{{ m.genres | map(attribute='name') | join(', ') or '-' }}</td>
+        <td>{{ m.status.label }}</td>
+        <td>{{ m.rating if m.rating else '-' }}</td>
+        <td>{{ m.start_date if m.start_date else '-' }}</td>
+        <td>{{ m.end_date if m.end_date else '-' }}</td>
+        <td>{{ m.tags | map(attribute='name') | join(', ') or '-' }}</td>
+        <td>{{ m.notes if m.notes else '-' }}</td>
+        <td>
+            <a href="/media/{{ m.id }}/edit">Edit</a> |
+            <a href="/media/{{ m.id }}/delete">Delete</a>
+        </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="10">No entries yet. <a href="/media/add">Add one!</a></td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Delete Entry</h1>
+<p>Are you sure you want to delete <strong>{{ entry.title }}</strong>?</p>
+<form method="POST">
+    <button type="submit">Yes, Delete</button>
+    <a href="/media">Cancel</a>
+</form>
+{% endblock %}

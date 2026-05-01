@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Media Report</h1>
+<form method="POST">
+    <label>Type:<br>
+        <select name="media_type_id">
+            <option value="">All</option>
+            {% for t in media_types %}
+            <option value="{{ t.id }}" {{ 'selected' if selected.media_type_id == t.id|string }}>
+                {{ t.name }}
+            </option>
+            {% endfor %}
+        </select>
+    </label><br><br>
+
+    <label>Status:<br>
+        <select name="status_id">
+            <option value="">All</option>
+            {% for s in statuses %}
+            <option value="{{ s.id }}" {{ 'selected' if selected.status_id == s.id|string }}>
+                {{ s.label }}
+            </option>
+            {% endfor %}
+        </select>
+    </label><br><br>
+
+    <fieldset>
+        <legend>Genres (any match)</legend>
+        {% for g in genres %}
+        <label>
+            <input type="checkbox" name="genre_ids" value="{{ g.id }}"
+                   {{ 'checked' if g.id|string in selected.genre_ids }}>
+            {{ g.name }}
+        </label>
+        {% endfor %}
+    </fieldset><br>
+
+    <fieldset>
+        <legend>Tags (all must match)</legend>
+        {% for t in tags %}
+        <label>
+            <input type="checkbox" name="tag_ids" value="{{ t.id }}"
+                   {{ 'checked' if t.id|string in selected.tag_ids }}>
+            {{ t.name }}
+        </label>
+        {% endfor %}
+    </fieldset><br>
+
+    <label>Start Date From:
+        <input type="date" name="start_date_from" value="{{ selected.start_date_from }}">
+    </label>
+    <label>Start Date To:
+        <input type="date" name="start_date_to" value="{{ selected.start_date_to }}">
+    </label><br><br>
+
+    <label>Rating Min:
+        <input type="number" name="rating_min" min="1" max="10" value="{{ selected.rating_min }}">
+    </label>
+    <label>Rating Max:
+        <input type="number" name="rating_max" min="1" max="10" value="{{ selected.rating_max }}">
+    </label><br><br>
+
+    <button type="submit">Generate Report</button>
+</form>
+
+{% if stats is not none %}
+<hr>
+<h2>Results</h2>
+<p>
+    Total: <strong>{{ stats.total }}</strong> |
+    Avg Rating: <strong>{{ stats.avg_rating }}</strong> |
+    Completion Rate: <strong>{{ stats.completion_rate }}%</strong>
+    ({{ stats.completed_count }} completed)
+</p>
+
+<table border="1" cellpadding="5">
+    <tr>
+        <th>Title</th>
+        <th>Type</th>
+        <th>Genres</th>
+        <th>Status</th>
+        <th>Rating</th>
+        <th>Start Date</th>
+        <th>End Date</th>
+        <th>Tags</th>
+    </tr>
+    {% for m in results %}
+    <tr>
+        <td>{{ m.title }}</td>
+        <td>{{ m.media_type.name }}</td>
+        <td>{{ m.genres | map(attribute='name') | join(', ') or '-' }}</td>
+        <td>{{ m.status.label }}</td>
+        <td>{{ m.rating if m.rating else '-' }}</td>
+        <td>{{ m.start_date if m.start_date else '-' }}</td>
+        <td>{{ m.end_date if m.end_date else '-' }}</td>
+        <td>{{ m.tags | map(attribute='name') | join(', ') or '-' }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="8">No results match your filters.</td></tr>
+    {% endfor %}
+</table>
+{% endif %}
+{% endblock %}

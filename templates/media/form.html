@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ 'Edit Entry' if entry else 'Add New Entry' }}</h1>
+<form method="POST">
+    <label>Title:<br>
+        <input type="text" name="title" value="{{ entry.title if entry else '' }}" required>
+    </label><br><br>
+
+    <label>Type:<br>
+        <select name="media_type_id" required>
+            {% for t in media_types %}
+            <option value="{{ t.id }}" {{ 'selected' if entry and entry.media_type_id == t.id }}>
+                {{ t.name }}
+            </option>
+            {% endfor %}
+        </select>
+    </label><br><br>
+
+    <label>Status:<br>
+        <select name="status_id" required>
+            {% for s in statuses %}
+            <option value="{{ s.id }}" {{ 'selected' if entry and entry.status_id == s.id }}>
+                {{ s.label }}
+            </option>
+            {% endfor %}
+        </select>
+    </label><br><br>
+
+    <label>Rating (1-10):<br>
+        <input type="number" name="rating" min="1" max="10"
+               value="{{ entry.rating if entry and entry.rating else '' }}">
+    </label><br><br>
+
+    <label>Start Date:<br>
+        <input type="date" name="start_date"
+               value="{{ entry.start_date if entry and entry.start_date else '' }}">
+    </label><br><br>
+
+    <label>End Date:<br>
+        <input type="date" name="end_date"
+               value="{{ entry.end_date if entry and entry.end_date else '' }}">
+    </label><br><br>
+
+    <label>Notes:<br>
+        <textarea name="notes">{{ entry.notes if entry and entry.notes else '' }}</textarea>
+    </label><br><br>
+
+    <fieldset>
+        <legend>Genres</legend>
+        {% for g in genres %}
+        <label>
+            <input type="checkbox" name="genre_ids" value="{{ g.id }}"
+                   {{ 'checked' if entry and g in entry.genres }}>
+            {{ g.name }}
+        </label>
+        {% endfor %}
+    </fieldset><br>
+
+    <fieldset>
+        <legend>Tags</legend>
+        {% for t in tags %}
+        <label>
+            <input type="checkbox" name="tag_ids" value="{{ t.id }}"
+                   {{ 'checked' if entry and t in entry.tags }}>
+            {{ t.name }}
+        </label>
+        {% endfor %}
+    </fieldset><br>
+
+    <button type="submit">{{ 'Update' if entry else 'Add' }}</button>
+    <a href="/media">Cancel</a>
+</form>
+{% endblock %}

@@ -1,0 +1,12 @@
+venv/
+instance/
+__pycache__/
+*.pyc
+.env
+
+# GCP config (not needed for Railway)
+app.yaml
+.gcloudignore
+
+# Study/reference docs
+CODE_WALKTHROUGH.md
